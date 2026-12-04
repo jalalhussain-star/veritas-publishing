@@ -1,0 +1,6 @@
+{
+  "name": "Veritas Publishing House",
+  "description": "Stories that inspire, educate, and empower. Personalized, author-first publishing across eight specialized imprints.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

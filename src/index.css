@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-vph-bg: var(--vph-bg);
+  --color-vph-surface: var(--vph-surface);
+  --color-vph-surface-muted: var(--vph-surface-muted);
+  --color-vph-ink: var(--vph-ink);
+  --color-vph-muted: var(--vph-muted);
+  --color-vph-border: var(--vph-border);
+  --color-vph-accent: var(--vph-accent);
+  --color-vph-accent-ink: var(--vph-accent-ink);
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --shadow-archival: 0 1px 2px rgba(20, 20, 19, 0.04), 0 18px 40px -18px rgba(20, 20, 19, 0.14);
+  --shadow-book: 0 22px 34px -14px rgba(14, 14, 13, 0.34), 0 6px 14px -4px rgba(14, 14, 13, 0.18);
+}
+
+@layer base {
+  :root,
+  html[data-theme='alabaster'] {
+    --vph-bg: #f8f5ef;
+    --vph-surface: #fdfcf9;
+    --vph-surface-muted: #eee8dc;
+    --vph-ink: #161513;
+    --vph-muted: #5c574f;
+    --vph-border: #e1dacb;
+    --vph-accent: #9f2f1f;
+    --vph-accent-ink: #fdfcf9;
+    --vph-plinth-glow: rgba(255, 255, 255, 0.72);
+    color-scheme: light;
+  }
+
+  html[data-theme='midnight'] {
+    --vph-bg: #0c0c0b;
+    --vph-surface: #151412;
+    --vph-surface-muted: #1e1d1a;
+    --vph-ink: #f3efe6;
+    --vph-muted: #aba498;
+    --vph-border: #2b2925;
+    --vph-accent: #d4af7a;
+    --vph-accent-ink: #0c0c0b;
+    --vph-plinth-glow: rgba(212, 175, 122, 0.08);
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--vph-bg);
+    color: var(--vph-ink);
+    transition: background-color 300ms cubic-bezier(0.16, 1, 0.3, 1), color 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html[data-theme='midnight'] body {
+    letter-spacing: 0.008em;
+  }
+}
+
+/* Archival stock paper grain overlay */
+.vph-paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Studio pedestal subtle floor shadow beneath standing books */
+.vph-book-floor-shadow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(14, 14, 13, 0.34) 0%,
+    rgba(14, 14, 13, 0.12) 48%,
+    rgba(14, 14, 13, 0) 75%
+  );
+}
+
+html[data-theme='midnight'] .vph-book-floor-shadow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.72) 0%,
+    rgba(0, 0, 0, 0.32) 50%,
+    rgba(0, 0, 0, 0) 76%
+  );
+}
+
+/* Crisp exhibition plinth lighting */
+.vph-gallery-pedestal {
+  background:
+    radial-gradient(circle at 50% 34%, var(--vph-plinth-glow) 0%, transparent 68%),
+    linear-gradient(180deg, transparent 0%, rgba(20, 20, 19, 0.03) 100%);
+  transition: border-color 220ms cubic-bezier(0.16, 1, 0.3, 1), background-color 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[data-theme='midnight'] .vph-gallery-pedestal {
+  background:
+    radial-gradient(circle at 50% 34%, var(--vph-plinth-glow) 0%, transparent 66%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.015) 0%, rgba(0, 0, 0, 0.22) 100%);
+}
+
+/* Smooth museum-grade settling transition */
+.vph-ease-gallery {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Tactile 3D stage perspective */
+.vph-stage-perspective {
+  perspective: 1600px;
+}
+
+/* Subtle custom scrollbars for drawers & palette */
+.vph-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.vph-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.vph-scroll::-webkit-scrollbar-thumb {
+  background: var(--vph-border);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    transition: none;
+  }
+}
